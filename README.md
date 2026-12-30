@@ -40,7 +40,22 @@ Override any token to rebrand: `:root{ --pr-color-primary:#e11d48; }`
 | Modal | `.pr-modal` on `<dialog>` |
 | Tabs | `.pr-tabs` + `initTabs()` |
 | Toast | `toast(message)` |
-| Tooltip | `.pr-tooltip[data-tip]` |
+| Tooltip | `.pr-tooltip` + `data-placement` |
+
+### Tooltips
+Use `top` (default), `bottom`, `left` or `right` on the wrapper. Keep the trigger
+focusable and link it to a uniquely identified description. For example:
+
+```html
+<span class="pr-tooltip" data-placement="bottom">
+  <button class="pr-btn" aria-describedby="hint-copy">Copy</button>
+  <span id="hint-copy" role="tooltip">Copy URL</span>
+</span>
+```
+
+Hover or focus shows the tooltip. With `init()`, Escape hides it without moving
+focus. Existing `data-tip` labels also support placement; use the markup above
+instead of generated text for an accessible description.
 
 ## Roadmap
 - [ ] Select, checkbox, radio, switch

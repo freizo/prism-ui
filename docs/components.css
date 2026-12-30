@@ -24,7 +24,21 @@
 .pr-tabs [role="tabpanel"]{padding:var(--pr-space-4) 0}
 .pr-toast-region{position:fixed;right:var(--pr-space-4);bottom:var(--pr-space-4);display:flex;flex-direction:column;gap:var(--pr-space-2);z-index:1000}
 .pr-toast{background:var(--pr-color-text);color:var(--pr-color-bg);padding:var(--pr-space-3) var(--pr-space-4);border-radius:var(--pr-radius-md);box-shadow:var(--pr-shadow-md)}
-.pr-tooltip{position:relative}
-.pr-tooltip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--pr-color-text);color:var(--pr-color-bg);font-size:var(--pr-font-size-sm);padding:var(--pr-space-1) var(--pr-space-2);border-radius:var(--pr-radius-sm);opacity:0;pointer-events:none;transition:opacity .15s}
-.pr-tooltip:hover::after,.pr-tooltip:focus-within::after{opacity:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pr-tooltip{position:relative;display:inline-flex}
+.pr-tooltip[data-tip]::after{content:attr(data-tip)}
+.pr-tooltip::before,.pr-tooltip::after,.pr-tooltip>[role="tooltip"]{
+  --pr-tip-offset:calc(100% + var(--pr-space-2));position:absolute;z-index:1;left:50%;bottom:var(--pr-tip-offset);translate:-50% 0;
+  background:var(--pr-color-text);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;
+}
+.pr-tooltip::before{content:"";--pr-tip-offset:calc(100% + var(--pr-space-1));width:var(--pr-space-2);height:var(--pr-space-2);rotate:45deg}
+.pr-tooltip::after,.pr-tooltip>[role="tooltip"]{
+  color:var(--pr-color-bg);font-size:var(--pr-font-size-sm);white-space:nowrap;
+  padding:var(--pr-space-1) var(--pr-space-2);border-radius:var(--pr-radius-sm);
+}
+.pr-tooltip[data-placement="bottom"]::before,.pr-tooltip[data-placement="bottom"]::after,.pr-tooltip[data-placement="bottom"]>[role="tooltip"]{bottom:auto;top:var(--pr-tip-offset)}
+.pr-tooltip[data-placement="left"]::before,.pr-tooltip[data-placement="left"]::after,.pr-tooltip[data-placement="left"]>[role="tooltip"]{inset:50% var(--pr-tip-offset) auto auto;translate:0 -50%}
+.pr-tooltip[data-placement="right"]::before,.pr-tooltip[data-placement="right"]::after,.pr-tooltip[data-placement="right"]>[role="tooltip"]{inset:50% auto auto var(--pr-tip-offset);translate:0 -50%}
+.pr-tooltip:not([data-pr-dismissed]):is(:hover,:focus-within)::before,
+.pr-tooltip:not([data-pr-dismissed]):is(:hover,:focus-within)::after,
+.pr-tooltip:not([data-pr-dismissed]):is(:hover,:focus-within)>[role="tooltip"]{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){*,.pr-tooltip::before,.pr-tooltip::after{transition:none!important}}

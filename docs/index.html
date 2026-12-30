@@ -4,7 +4,8 @@
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
 <style>body{margin:0;font-family:var(--pr-font-sans);line-height:var(--pr-line-height);background:var(--pr-color-bg);color:var(--pr-color-text)}
 main{max-width:52rem;margin:0 auto;padding:var(--pr-space-8) var(--pr-space-4)}section{margin:var(--pr-space-8) 0}h2{border-bottom:1px solid var(--pr-color-border);padding-bottom:var(--pr-space-2)}
-header{display:flex;justify-content:space-between;align-items:center}.row{display:flex;gap:var(--pr-space-3);flex-wrap:wrap;align-items:center}</style></head>
+header{display:flex;justify-content:space-between;align-items:center}.row{display:flex;gap:var(--pr-space-3);flex-wrap:wrap;align-items:center}
+#tooltip .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:var(--pr-space-8);padding-block:var(--pr-space-6)}</style></head>
 <body><main>
 <header><h1>Prism UI</h1><button id="theme-toggle" class="pr-btn pr-btn--secondary" type="button">Toggle theme</button></header>
 <p>Lightweight, framework-agnostic design tokens and zero-dependency components.</p>
@@ -20,7 +21,13 @@ header{display:flex;justify-content:space-between;align-items:center}.row{displa
 <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>Eight accessible primitives.</div>
 <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>Light and dark, switchable at runtime.</div></div></section>
 <section id="toast"><h2>Toast</h2><button id="show-toast" class="pr-btn">Show toast</button></section>
-<section id="tooltip"><h2>Tooltip</h2><span class="pr-tooltip" data-tip="I am a tooltip"><button class="pr-btn pr-btn--secondary">Hover or focus me</button></span></section>
+<section id="tooltip"><h2>Tooltip</h2><p>Hover or focus a button. Press Escape to dismiss.</p>
+<div class="tips">
+<span class="pr-tooltip" data-placement="top"><button type="button" class="pr-btn pr-btn--secondary" aria-describedby="hint-top">Top</button><span id="hint-top" role="tooltip">Copy URL</span></span>
+<span class="pr-tooltip" data-placement="bottom"><button type="button" class="pr-btn pr-btn--secondary" aria-describedby="hint-bottom">Bottom</button><span id="hint-bottom" role="tooltip">Save file</span></span>
+<span class="pr-tooltip" data-placement="right"><button type="button" class="pr-btn pr-btn--secondary" aria-describedby="hint-right">Right</button><span id="hint-right" role="tooltip">Undo edit</span></span>
+<span class="pr-tooltip" data-placement="left"><button type="button" class="pr-btn pr-btn--secondary" aria-describedby="hint-left">Left</button><span id="hint-left" role="tooltip">Redo edit</span></span>
+</div></section>
 </main>
 <script type="module">
 import {init,toggleTheme,toast} from './prism-ui.js';
